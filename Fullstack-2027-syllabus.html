@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeveloperStudio — 2027 Full-Stack Systems Syllabus</title>
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #101622;
+      --surface-2: #151d2d;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e6edf7;
+      --muted: #93a4bc;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 12% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(750px 380px at 90% 0%, rgba(129, 140, 248, 0.14), transparent 55%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Header */
+    .hero {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(16, 22, 34, 0.95), rgba(12, 17, 27, 0.9));
+      border-radius: 22px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+    }
+    .badge.alt {
+      border-color: rgba(129, 140, 248, 0.35);
+      background: rgba(129, 140, 248, 0.12);
+      color: #c7d2fe;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 74ch;
+      font-size: 15.5px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 12px; color: var(--muted); }
+    .stat .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+    /* Controls */
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin: 22px 0;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(13, 19, 30, 0.85);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search {
+      flex: 1 1 260px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101c;
+      border: none;
+    }
+
+    .progress-wrap {
+      margin: 0 0 22px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .progress-bar {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.25s ease;
+    }
+
+    /* Quick Command Box */
+    .cmd-box {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .cmd-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #06090f;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #cde8ff;
+    }
+
+    /* Accordions */
+    .modules { display: grid; gap: 14px; }
+    details.module {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    details.module[open] { border-color: rgba(56, 189, 248, 0.35); }
+    summary.mod-head {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(90deg, rgba(21, 29, 45, 0.9), rgba(16, 22, 34, 0.9));
+    }
+    summary.mod-head::-webkit-details-marker { display: none; }
+    .mod-title { font-size: 17px; font-weight: 700; }
+    .mod-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      white-space: nowrap;
+    }
+
+    .mod-body {
+      padding: 16px 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .topic-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+    .topic-card h3 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .topic-card h3::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .checklist label.done span {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .hidden { display: none !important; }
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge">DeveloperStudio</span>
+        <span class="badge alt">2027 Production Roadmap</span>
+        <span class="badge">github.com/techandtomorrow/Full-Stack</span>
+      </div>
+      <h1>Full-Stack Systems Engineering Syllabus</h1>
+      <p class="subtitle">
+        A modern, zero-fluff engineering curriculum going beyond basic CRUD clones—covering environment setup,
+        AWS credit-based Free Tier onboarding, MERN + TypeScript, SQL/NoSQL internals, queues, AI guardrails,
+        Docker, Nginx, GitHub Actions CI/CD, and incident drills.
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="k">Duration</div><div class="v">90 Days</div></div>
+        <div class="stat"><div class="k">Core Tracks</div><div class="v">5 Pillars</div></div>
+        <div class="stat"><div class="k">Deploy Model</div><div class="v">Docker + CI/CD</div></div>
+        <div class="stat"><div class="k">Progress</div><div class="v" id="statPct">0%</div></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="search" placeholder="Filter topics (e.g. Nginx, JWT, Redis, Aggregation, AWS, Hooks)..." />
+      <div class="actions">
+        <button id="expandAll">Expand All</button>
+        <button id="collapseAll">Collapse All</button>
+        <button id="resetProgress">Reset Checks</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>Syllabus Completion Tracker (saved locally)</span>
+        <span id="progressText">0 / 0 topics checked</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="cmd-box">
+      <div class="cmd-top">
+        <span>Day-0 Starter Stack (Frontend + Backend Core)</span>
+        <button class="primary" id="copyCmd">Copy Install Commands</button>
+      </div>
+      <pre id="installCmd">npm i react react-dom react-router-dom @tanstack/react-query zustand zod axios lucide-react
+npm i express cors helmet dotenv mongoose pg jsonwebtoken bcryptjs cookie-parser express-rate-limit multer pino</pre>
+    </div>
+
+    <main class="modules" id="syllabusContainer">
+      <!-- Module 0 -->
+      <details class="module" open data-module>
+        <summary class="mod-head">
+          <div>
+            <div class="mod-title">0. Overview, 2027 Roadmap, Environment Setup & Accounts</div>
+            <div class="mod-meta">Terminal, VS Code, Node/pnpm, GitHub, MongoDB Atlas & AWS Credit-Based Free Tier</div>
+          </div>
+          <span class="pill">Days 1–7</span>
+        </summary>
+        <div class="mod-body">
+          <div class="topic-card">
+            <h3>Roadmap & Web Internals</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>DNS, TCP/IP, HTTP/1.1 vs HTTP/2 vs HTTP/3, TLS/HTTPS</span></label></li>
+              <li><label><input type="checkbox" /><span>Monolith vs Modular Monolith vs Microservices</span></label></li>
+              <li><label><input type="checkbox" /><span>CSR, SSR, SSG, ISR & Reverse-Proxy Boundaries</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Editor, Shell & Packages</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Shell basics, permissions, env vars, SSH ed25519 keys</span></label></li>
+              <li><label><input type="checkbox" /><span>VS Code extensions, formatOnSave, ESLint & Prettier</span></label></li>
+              <li><label><input type="checkbox" /><span>nvm/fnm, npm vs pnpm, core frontend/backend packages</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Accounts & AWS Free Tier</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>GitHub 2FA/SSH, MongoDB Atlas M0, S3/Cloudinary</span></label></li>
+              <li><label><input type="checkbox" /><span>AWS Free Tier signup ($200 credit model: $100 signup + $100 tasks)</span></label></li>
+              <li><label><input type="checkbox" /><span>Root MFA, IAM Admin user & Day-1 billing budget alerts</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Module 1 -->
+      <details class="module" data-module>
+        <summary class="mod-head">
+          <div>
+            <div class="mod-title">1. Frontend Engineering</div>
+            <div class="mod-meta">HTML5, CSS/Tailwind, JS Event Loop, TypeScript, React & Next.js</div>
+          </div>
+          <span class="pill">Days 8–30</span>
+        </summary>
+        <div class="mod-body">
+          <div class="topic-card">
+            <h3>HTML & Modern CSS</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Semantic landmarks, ARIA, SEO meta, forms & validation</span></label></li>
+              <li><label><input type="checkbox" /><span>Box model, specificity, CSS variables, clamp(), Flexbox & Grid</span></label></li>
+              <li><label><input type="checkbox" /><span>Container queries, animations & Tailwind CSS design tokens</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>JavaScript & TypeScript</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Closures, prototypes, event delegation, Event Loop & Promises</span></label></li>
+              <li><label><input type="checkbox" /><span>AbortController, fetch error handling, CORS & cookies</span></label></li>
+              <li><label><input type="checkbox" /><span>Strict TS, unions, generics, utility types & shared contracts</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>React & Next.js</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Hooks, custom hooks, React Hook Form + Zod, protected routes</span></label></li>
+              <li><label><input type="checkbox" /><span>TanStack Query caching, optimistic UI, Zustand, bundle splitting</span></label></li>
+              <li><label><input type="checkbox" /><span>Next.js App Router, Server vs Client Components, Server Actions</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Module 2 -->
+      <details class="module" data-module>
+        <summary class="mod-head">
+          <div>
+            <div class="mod-title">2. Backend Engineering (Node.js & Express)</div>
+            <div class="mod-meta">APIs, Auth/RBAC, Security, Queues, Realtime, Webhooks & AI</div>
+          </div>
+          <span class="pill">Days 31–52</span>
+        </summary>
+        <div class="mod-body">
+          <div class="topic-card">
+            <h3>Node & API Architecture</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Streams, backpressure, worker threads & layered architecture</span></label></li>
+              <li><label><input type="checkbox" /><span>REST idempotency keys, cursor pagination, versioning & GraphQL</span></label></li>
+              <li><label><input type="checkbox" /><span>Centralized error classes, Zod validation & streaming uploads</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Auth & OWASP Security</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>argon2/bcrypt, refresh-token rotation, HttpOnly/SameSite cookies</span></label></li>
+              <li><label><input type="checkbox" /><span>OAuth 2.0 / OIDC, RBAC/ABAC & rate limiting</span></label></li>
+              <li><label><input type="checkbox" /><span>CSRF, XSS, injection defenses, helmet & SSRF guards</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Async, Realtime & AI</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>BullMQ retries, backoff, DLQ & transactional outbox</span></label></li>
+              <li><label><input type="checkbox" /><span>WebSockets vs SSE, webhook signatures & duplicate safety</span></label></li>
+              <li><label><input type="checkbox" /><span>Streaming LLM APIs, structured outputs, tool calling & budgets</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Module 3 -->
+      <details class="module" data-module>
+        <summary class="mod-head">
+          <div>
+            <div class="mod-title">3. Databases, Caching & Data Modeling</div>
+            <div class="mod-meta">MongoDB Aggregations, PostgreSQL ACID, Indexes & Redis</div>
+          </div>
+          <span class="pill">Days 53–68</span>
+        </summary>
+        <div class="mod-body">
+          <div class="topic-card">
+            <h3>MongoDB & Mongoose</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Embedding vs referencing, aggregation pipelines & transactions</span></label></li>
+              <li><label><input type="checkbox" /><span>Compound indexes (ESR rule), TTL indexes & explain plans</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>PostgreSQL & Redis</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Joins, CTEs, window functions, locks, pooling & migrations</span></label></li>
+              <li><label><input type="checkbox" /><span>Redis cache-aside, TTLs, invalidation & distributed locks</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Module 4 -->
+      <details class="module" data-module>
+        <summary class="mod-head">
+          <div>
+            <div class="mod-title">4. Git, Testing, DevOps, CI/CD & Cloud Deployment</div>
+            <div class="mod-meta">Git Tags, Linux VPS, Docker, Nginx, Certbot, GitHub Actions & Logs</div>
+          </div>
+          <span class="pill">Days 69–90</span>
+        </summary>
+        <div class="mod-body">
+          <div class="topic-card">
+            <h3>Git & Testing</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Rebase, cherry-pick, revert, PR reviews & release tags</span></label></li>
+              <li><label><input type="checkbox" /><span>Vitest unit tests, Supertest API tests & Playwright E2E</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>Containers & Edge</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>Ubuntu hardening, UFW firewall, multi-stage Docker & Compose</span></label></li>
+              <li><label><input type="checkbox" /><span>PM2 cluster mode, Nginx reverse proxy, Gzip/Brotli & Certbot SSL</span></label></li>
+            </ul>
+          </div>
+          <div class="topic-card">
+            <h3>CI/CD & Incident Drills</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox" /><span>GitHub Actions lint/test/build/SSH zero-downtime deploy</span></label></li>
+              <li><label><input type="checkbox" /><span>JSON logs, correlation IDs, load testing & backup restores</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <footer>
+      DeveloperStudio · 2027 Full-Stack Systems Syllabus · Built for <code>techandtomorrow/Full-Stack</code>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "devstudio_fullstack_2027_checks_v1";
+    const boxes = [...document.querySelectorAll('.checklist input[type="checkbox"]')];
+    const modules = [...document.querySelectorAll("details.module")];
+    const searchInput = document.getElementById("searchInput");
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        boxes.forEach((cb, i) => {
+          cb.checked = Boolean(saved[i]);
+          cb.closest("label").classList.toggle("done", cb.checked);
+        });
+      } catch (_) {}
+      updateProgress();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(boxes.map(cb => cb.checked)));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = boxes.filter(cb => cb.checked).length;
+      const total = boxes.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${done} / ${total} topics checked`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("statPct").textContent = `${pct}%`;
+    }
+
+    boxes.forEach(cb => cb.addEventListener("change", () => {
+      cb.closest("label").classList.toggle("done", cb.checked);
+      saveState();
+    }));
+
+    document.getElementById("expandAll").addEventListener("click", () => {
+      modules.forEach(m => (m.open = true));
+    });
+    document.getElementById("collapseAll").addEventListener("click", () => {
+      modules.forEach(m => (m.open = false));
+    });
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      boxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest("label").classList.remove("done");
+      });
+      saveState();
+    });
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      modules.forEach(mod => {
+        const cards = [...mod.querySelectorAll(".topic-card")];
+        let anyMatch = false;
+        cards.forEach(card => {
+          const items = [...card.querySelectorAll(".checklist li")];
+          let cardMatch = false;
+          items.forEach(li => {
+            const hit = !q || li.textContent.toLowerCase().includes(q);
+            li.classList.toggle("hidden", !hit);
+            if (hit) cardMatch = true;
+          });
+          card.classList.toggle("hidden", !cardMatch);
+          if (cardMatch) anyMatch = true;
+        });
+        mod.classList.toggle("hidden", !anyMatch);
+        if (q && anyMatch) mod.open = true;
+      });
+    });
+
+    document.getElementById("copyCmd").addEventListener("click", async (e) => {
+      const text = document.getElementById("installCmd").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        e.target.textContent = "Copied!";
+        setTimeout(() => (e.target.textContent = "Copy Install Commands"), 1500);
+      } catch (_) {}
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
